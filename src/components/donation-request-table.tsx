@@ -6,12 +6,13 @@ import { getApiToken } from "@/lib/api";
 import type { DonationRequest, DonationStatus } from "@/lib/donation-request";
 
 type Props = {
-  endpoint: "/donation-requests/recent" | "/donation-requests/my";
+  endpoint: "/donation-requests/recent" | "/donation-requests/my" | "/donation-requests/all";
   paginated?: boolean;
   title?: string;
+  role?: "donor" | "volunteer" | "admin";
 };
 
-export function DonationRequestTable({ endpoint, paginated = false, title }: Props) {
+export function DonationRequestTable({ endpoint, paginated = false, title, role = "donor" }: Props) {
   const [requests, setRequests] = useState<DonationRequest[]>([]);
   const [status, setStatus] = useState<"all" | DonationStatus>("all");
   const [page, setPage] = useState(1);
@@ -53,7 +54,7 @@ export function DonationRequestTable({ endpoint, paginated = false, title }: Pro
     void load();
   }, [endpoint, paginated]);
 
-  async function changeStatus(request: DonationRequest, donationStatus: "done" | "canceled") {
+  async function changeStatus(request: DonationRequest, donationStatus: DonationStatus) {
     if (!window.confirm(`Mark this donation request as ${donationStatus}?`)) return;
     try {
       const token = await getApiToken();
@@ -95,7 +96,7 @@ export function DonationRequestTable({ endpoint, paginated = false, title }: Pro
 
   return (
     <section className="request-management">
-      {title && <div className="request-section-heading"><div><p className="eyebrow">Blood requests</p><h2>{title}</h2></div><Link className="button button-small" href="/dashboard/create-donation-request">Create request</Link></div>}
+      {title && <div className="request-section-heading"><div><p className="eyebrow">Blood requests</p><h2>{title}</h2></div>{role !== "volunteer" && <Link className="button button-small" href="/dashboard/create-donation-request">Create request</Link>}</div>}
       {paginated && (
         <div className="request-filter">
           <label>Status
@@ -130,13 +131,20 @@ export function DonationRequestTable({ endpoint, paginated = false, title }: Pro
               <td><span className={`status-chip ${request.donationStatus}`}>{request.donationStatus}</span></td>
               <td>{request.donationStatus === "inprogress" ? <>{request.donorName || "—"}<small>{request.donorEmail || ""}</small></> : "—"}</td>
               <td><div className="table-actions">
-                {request.donationStatus === "inprogress" && <>
+                {role === "volunteer" ? (
+                  <select aria-label={`Status for ${request.recipientName}`} value={request.donationStatus} onChange={(event) => void changeStatus(request, event.target.value as DonationStatus)}>
+                    <option value="pending">Pending</option>
+                    <option value="inprogress">In progress</option>
+                    <option value="done">Done</option>
+                    <option value="canceled">Canceled</option>
+                  </select>
+                ) : request.donationStatus === "inprogress" && <>
                   <button type="button" onClick={() => void changeStatus(request, "done")}>Done</button>
                   <button type="button" onClick={() => void changeStatus(request, "canceled")}>Cancel</button>
                 </>}
                 <Link href={`/dashboard/donation-requests/${request._id}`}>View</Link>
-                <Link href={`/dashboard/donation-requests/${request._id}/edit`}>Edit</Link>
-                <button type="button" className="danger" onClick={() => void deleteRequest(request)}>Delete</button>
+                {role !== "volunteer" && <Link href={`/dashboard/donation-requests/${request._id}/edit`}>Edit</Link>}
+                {role !== "volunteer" && <button type="button" className="danger" onClick={() => void deleteRequest(request)}>Delete</button>}
               </div></td>
             </tr>
           ))}</tbody>

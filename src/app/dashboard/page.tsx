@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { DonationRequestTable } from "@/components/donation-request-table";
+import { DashboardStats } from "@/components/dashboard-stats";
 
 export default async function DashboardPage() {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -23,6 +24,7 @@ export default async function DashboardPage() {
       {(session.user.role === "donor" || session.user.role === "admin") && (
         <DonationRequestTable endpoint="/donation-requests/recent" title="Recent donation requests" />
       )}
+      {(session.user.role === "admin" || session.user.role === "volunteer") && <DashboardStats />}
     </section>
   );
 }
