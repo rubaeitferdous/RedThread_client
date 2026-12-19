@@ -29,6 +29,7 @@
 .dashboard-welcome{width:100%;margin:0}
 .dashboard-menu-button,.dashboard-backdrop{display:none}
 .profile-page{width:min(900px,100%)}
+.funding-back{margin-bottom:18px}
 .profile-page-heading{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
 .profile-page-heading .eyebrow{margin:0 0 8px}
 .profile-page-heading h1{margin:0;font-size:42px}

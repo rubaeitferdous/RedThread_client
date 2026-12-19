@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { getApiToken } from "@/lib/api";
 
 type Fund = {
@@ -95,6 +96,7 @@ export function FundingPage() {
 
   return (
     <section className="profile-page funding-page">
+      <Link className="button button-small button-quiet funding-back" href="/dashboard">← Back to dashboard</Link>
       <div className="profile-page-heading">
         <div><p className="eyebrow">Community support</p><h1>Funding</h1></div>
         <button className="button button-small" type="button" onClick={() => { setMessage(""); setModalOpen(true); }}>Give fund</button>
