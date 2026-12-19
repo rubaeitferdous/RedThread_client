@@ -1,12 +1,19 @@
 # Red Thread — Client
 
-Frontend for a blood donation community that connects donors with people who need blood.
+Frontend for **Red Thread**, a blood donation community connecting donors with people who need blood.
 
 ## Key features
 
 - Responsive Red Thread landing page based on the supplied v3 design reference.
-- Next.js App Router with TypeScript and Tailwind CSS.
+- Next.js App Router with TypeScript, Tailwind CSS, DaisyUI, and the DM Sans/Fraunces type pairing.
 - Separate API base URL and image upload key configured with environment variables.
+- Bangladesh district and upazila JSON data in `src/lib/data`, with upstream IDs retained for dependent location selectors.
+
+## Roles planned for the app
+
+- **Donor:** manage a profile and own requests; respond to open donation requests.
+- **Volunteer:** view and filter all requests; update request status only.
+- **Admin:** manage users and all requests; view funding and request statistics.
 
 ## Run locally
 
@@ -16,8 +23,8 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Add the deployed site URL here when available.
+Open [http://localhost:3000](http://localhost:3000). Live URL: pending deployment.
 
 ## Packages
 
-Next.js, React, Tailwind CSS, TypeScript, ESLint.
+Next.js, React, Tailwind CSS, DaisyUI, TypeScript, ESLint. Fonts: DM Sans and Fraunces via `next/font`.
