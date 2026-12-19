@@ -19,7 +19,7 @@ export default async function Home() {
         {session ? <div className="home-account-actions"><Link className="button button-small button-quiet" href="/dashboard">Dashboard</Link><SignOutButton /></div> : <Link className="button button-small" href="/register">Become a donor <span>↗</span></Link>}
       </header>
 
-      <section className="hero wrap">
+      <section className="landing-hero wrap">
         <div className="hero-copy">
           <p className="eyebrow"><span className="pulse" /> A little connection. A lifetime of impact.</p>
           <h1>One thread can connect us to <em>life.</em></h1>
