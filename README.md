@@ -30,4 +30,4 @@ The Next.js server requires `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the same `J
 
 ## Packages
 
-Next.js, React, Tailwind CSS, DaisyUI, TypeScript, ESLint. Fonts: DM Sans and Fraunces via `next/font`.
+Next.js, React, Better Auth, `@better-auth/mongo-adapter`, MongoDB driver, `jsonwebtoken`, Tailwind CSS, DaisyUI, TypeScript, and ESLint. Fonts: DM Sans and Fraunces via `next/font`.
