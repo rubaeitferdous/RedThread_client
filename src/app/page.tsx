@@ -1,16 +1,21 @@
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import { SignOutButton } from "@/components/sign-out-button";
+
 const requests = [
   { group: "O−", title: "Urgent support for surgery", place: "Rajshahi Medical College Hospital", when: "Today · 9:00 AM" },
   { group: "B+", title: "A neighbour needs your help", place: "Dhaka Medical College Hospital", when: "Tomorrow · 11:30 AM" },
   { group: "A+", title: "Help a family stay hopeful", place: "Chattogram General Hospital", when: "21 December · 4:00 PM" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const session = await auth.api.getSession({ headers: await headers() });
   return (
     <main>
       <header className="site-header wrap">
         <a className="brand" href="/" aria-label="Red Thread home"><span className="brand-mark">↗</span> Red <b>Thread</b></a>
-        <nav aria-label="Main navigation"><a href="#requests">Blood requests</a><a href="#how">How it works</a><a href="/login">Log in</a></nav>
-        <a className="button button-small" href="/register">Become a donor <span>↗</span></a>
+        <nav aria-label="Main navigation"><a href="/donation-requests">Blood requests</a><a href="#how">How it works</a>{session ? <a href="/dashboard">Dashboard</a> : <a href="/login">Log in</a>}</nav>
+        {session ? <SignOutButton /> : <a className="button button-small" href="/register">Become a donor <span>↗</span></a>}
       </header>
 
       <section className="hero wrap">
