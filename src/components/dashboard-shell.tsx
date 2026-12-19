@@ -19,6 +19,7 @@ export function DashboardShell({ user, children }: { user: DashboardUser; childr
   const links = [
     { href: "/dashboard", label: "Dashboard", show: true },
     { href: "/dashboard/profile", label: "Profile", show: true },
+    { href: "/funding", label: "Funding", show: true },
     { href: "/dashboard/my-donation-requests", label: "My requests", show: user.role === "donor" || user.role === "admin" },
     { href: "/dashboard/create-donation-request", label: "Create request", show: user.role === "donor" || user.role === "admin" },
     { href: "/dashboard/all-users", label: "All users", show: user.role === "admin" },

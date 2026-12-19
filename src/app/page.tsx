@@ -14,7 +14,7 @@ export default async function Home() {
     <main>
       <header className="site-header wrap">
         <a className="brand" href="/" aria-label="Red Thread home"><span className="brand-mark">↗</span> Red <b>Thread</b></a>
-        <nav aria-label="Main navigation"><a href="/donation-requests">Blood requests</a><a href="#how">How it works</a>{session ? <a href="/dashboard">Dashboard</a> : <a href="/login">Log in</a>}</nav>
+        <nav aria-label="Main navigation"><a href="/donation-requests">Blood requests</a><a href="#how">How it works</a>{session ? <><a href="/funding">Funding</a><a href="/dashboard">Dashboard</a></> : <a href="/login">Log in</a>}</nav>
         {session ? <SignOutButton /> : <a className="button button-small" href="/register">Become a donor <span>↗</span></a>}
       </header>
 

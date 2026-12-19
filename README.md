@@ -8,6 +8,7 @@ Frontend for **Red Thread**, a blood donation community connecting donors with p
 - Next.js App Router with TypeScript, Tailwind CSS, DaisyUI, and the DM Sans/Fraunces type pairing.
 - Better Auth email/password accounts, MongoDB-backed sessions, registration profile sync, and protected dashboard session checks.
 - Separate API base URL and image upload key configured with environment variables.
+- Private funding page with Stripe Checkout and funding-history table.
 - Bangladesh district and upazila JSON data in `src/lib/data`, with upstream IDs retained for dependent location selectors.
 
 ## Roles planned for the app
@@ -27,6 +28,10 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000). Live URL: [https://redthread-client-rubaeitferdous.vercel.app](https://redthread-client-rubaeitferdous.vercel.app).
 
 The Next.js server requires `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the same `JWT_SECRET` used by the API. These are server-side values; do not prefix them with `NEXT_PUBLIC_`. `NEXT_PUBLIC_IMAGEBB_API_KEY` is used for the browser image upload.
+
+## Funding
+
+The private `/funding` page lists recorded support and redirects to Stripe Checkout. Stripe test card: `4242 4242 4242 4242`, with a future expiry, any three-digit CVC, and any postal code.
 
 ## Packages
 
