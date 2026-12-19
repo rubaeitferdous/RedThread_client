@@ -33,6 +33,10 @@ The Next.js server requires `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the same `J
 
 The private `/funding` page lists recorded support and redirects to Stripe Checkout. Stripe test card: `4242 4242 4242 4242`, with a future expiry, any three-digit CVC, and any postal code.
 
+## Search and dashboard insights
+
+The public `/search` page filters active donors by blood group, district, and upazila. Search results can be printed or saved as PDF from the browser. Admin and volunteer dashboards include SVG request-status charts and funding totals.
+
 ## Packages
 
 Next.js, React, Better Auth, `@better-auth/mongo-adapter`, MongoDB driver, `jsonwebtoken`, Tailwind CSS, DaisyUI, TypeScript, and ESLint. Fonts: DM Sans and Fraunces via `next/font`.
