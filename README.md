@@ -31,7 +31,7 @@ The Next.js server requires `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the same `J
 
 ## Funding
 
-The private `/funding` page lists recorded support and redirects to Stripe Checkout. Stripe test card: `4242 4242 4242 4242`, with a future expiry, any three-digit CVC, and any postal code.
+The private `/funding` page lists recorded support and redirects to Stripe Checkout in USD. Stripe test card: `4242 4242 4242 4242`, with a future expiry, any three-digit CVC, and any postal code.
 
 ## Search and dashboard insights
 

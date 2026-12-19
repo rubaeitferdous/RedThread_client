@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getApiToken } from "@/lib/api";
 import type { DonationRequest } from "@/lib/donation-request";
 
-export function DonationRequestDetail({ id }: { id: string }) {
+export function DonationRequestDetail({ id, role = "donor" }: { id: string; role?: "donor" | "volunteer" | "admin" }) {
   const [request, setRequest] = useState<DonationRequest | null>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
@@ -52,7 +52,7 @@ export function DonationRequestDetail({ id }: { id: string }) {
       </div>
       <div className="request-detail-actions">
         <Link className="button button-quiet" href="/dashboard/my-donation-requests">Back</Link>
-        <Link className="button" href={`/dashboard/donation-requests/${id}/edit`}>Edit request</Link>
+        {role !== "volunteer" && <Link className="button" href={`/dashboard/donation-requests/${id}/edit`}>Edit request</Link>}
       </div>
     </section>
   );

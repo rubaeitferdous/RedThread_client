@@ -20,6 +20,7 @@ type Profile = {
 };
 
 export function ProfileEditor({ fallback }: { fallback: Omit<Profile, "role" | "status"> & Partial<Pick<Profile, "role" | "status">> }) {
+  const initialDistrictId = districts.find((item) => item !== null && item.name === fallback.district)?.id || "";
   const [profile, setProfile] = useState<Profile>({
     ...fallback,
     role: fallback.role || "donor",
@@ -31,12 +32,7 @@ export function ProfileEditor({ fallback }: { fallback: Omit<Profile, "role" | "
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
-  const [districtId, setDistrictId] = useState("");
-
-  useEffect(() => {
-    const initialDistrict = districts.find((item) => item !== null && item.name === fallback.district);
-    setDistrictId(initialDistrict?.id || "");
-  }, [fallback.district]);
+  const [districtId, setDistrictId] = useState(initialDistrictId);
 
   useEffect(() => {
     async function loadProfile() {
@@ -105,14 +101,14 @@ export function ProfileEditor({ fallback }: { fallback: Omit<Profile, "role" | "
       setBaseline(payload);
       const savedDistrict = districts.find((item) => item !== null && item.name === payload.district);
       setDistrictId(savedDistrict?.id || "");
-      await authClient.updateUser({
+      void authClient.updateUser({
         name: payload.name,
         image: payload.avatar,
         avatar: payload.avatar,
         bloodGroup: payload.bloodGroup,
         district: payload.district,
         upazila: payload.upazila,
-      });
+      }).catch(() => undefined);
       setEditing(false);
       setMessage("Profile updated successfully.");
     } catch (error) {

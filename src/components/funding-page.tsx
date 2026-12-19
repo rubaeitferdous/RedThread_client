@@ -43,7 +43,8 @@ export function FundingPage() {
   }
 
   useEffect(() => {
-    void load();
+    const timer = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -59,7 +60,7 @@ export function FundingPage() {
         });
         const payload = (await response.json()) as { message?: string; amount?: number };
         if (!response.ok) throw new Error(payload.message || "Could not verify funding.");
-        setMessage(`Thank you! Your funding of ৳${payload.amount ?? 0} was recorded.`);
+        setMessage(`Thank you! Your funding of $${payload.amount ?? 0} was recorded.`);
         await load();
       } catch (error) {
         setMessage(error instanceof Error ? error.message : "Could not verify funding.");
@@ -71,7 +72,7 @@ export function FundingPage() {
   async function giveFund() {
     const parsedAmount = Number(amount);
     if (!Number.isInteger(parsedAmount) || parsedAmount < 1 || parsedAmount > 100000) {
-      setMessage("Enter a whole amount from 1 to 100000 BDT.");
+      setMessage("Enter a whole amount from 1 to 100000 USD.");
       return;
     }
     setBusy(true);
@@ -106,7 +107,7 @@ export function FundingPage() {
         <div className="table-wrap"><table className="request-table">
           <thead><tr><th>Supporter</th><th>Amount</th><th>Funding date</th><th>Transaction</th></tr></thead>
           <tbody>{funds.map((fund) => (
-            <tr key={fund.transactionId}><td><b>{fund.name}</b><small>{fund.email}</small></td><td>৳{fund.amount}</td><td>{new Date(fund.fundingDate).toLocaleDateString()}</td><td><code>{fund.transactionId}</code></td></tr>
+            <tr key={fund.transactionId}><td><b>{fund.name}</b><small>{fund.email}</small></td><td>${fund.amount}</td><td>{new Date(fund.fundingDate).toLocaleDateString()}</td><td><code>{fund.transactionId}</code></td></tr>
           ))}</tbody>
         </table></div>
       )}
@@ -116,7 +117,7 @@ export function FundingPage() {
           <section className="donate-modal" role="dialog" aria-modal="true" aria-labelledby="fund-title">
             <p className="eyebrow">Secure Stripe payment</p>
             <h2 id="fund-title">Give a fund</h2>
-            <label>Amount (BDT)<input type="number" min="1" max="100000" step="1" value={amount} onChange={(event) => setAmount(event.target.value)} /></label>
+            <label>Amount (USD)<input type="number" min="1" max="100000" step="1" value={amount} onChange={(event) => setAmount(event.target.value)} /></label>
             {message && <p className="profile-message" role="alert">{message}</p>}
             <div className="donate-modal-actions"><button className="button button-quiet" type="button" disabled={busy} onClick={() => setModalOpen(false)}>Cancel</button><button className="button" type="button" disabled={busy} onClick={() => void giveFund()}>{busy ? "Opening Stripe…" : "Continue to payment"}</button></div>
           </section>

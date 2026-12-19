@@ -30,7 +30,8 @@ export function DonateRequestDetail({ id, donorName, donorEmail }: { id: string;
   }
 
   useEffect(() => {
-    void load();
+    const timer = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(timer);
   }, [id]);
 
   async function confirmDonation() {

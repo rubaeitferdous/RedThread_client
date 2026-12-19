@@ -1,12 +1,15 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 import { PublicDonationRequests } from "@/components/public-donation-requests";
 
-export default function PublicDonationRequestsPage() {
+export default async function PublicDonationRequestsPage() {
+  const session = await auth.api.getSession({ headers: await headers() });
   return (
     <main className="public-page">
       <header className="public-header wrap">
         <Link className="brand" href="/"><span className="brand-mark">↗</span> Red <b>Thread</b></Link>
-        <nav><Link href="/">Home</Link><Link href="/login">Log in</Link></nav>
+        <nav><Link href="/">Home</Link>{session ? <Link href="/dashboard">Dashboard</Link> : <Link href="/login">Log in</Link>}</nav>
       </header>
       <section className="public-request-page wrap">
         <div className="public-request-heading">

@@ -34,7 +34,7 @@ export function DashboardStats() {
   return (
     <div className="dashboard-stats">
       <article><span>Community donors</span><strong>{stats.totalUsers}</strong></article>
-      <article><span>Total funding</span><strong>৳{stats.totalFunding}</strong></article>
+      <article><span>Total funding</span><strong>${stats.totalFunding}</strong></article>
       <article><span>Blood requests</span><strong>{stats.totalRequests}</strong></article>
     </div>
   );

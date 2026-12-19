@@ -76,7 +76,7 @@ export function DashboardCharts() {
           </svg>
           <div><strong>{total}</strong><span>requests</span></div>
         </div>
-        <p className="funding-chart-total">Funding recorded <b>৳{funding}</b></p>
+        <p className="funding-chart-total">Funding recorded <b>${funding}</b></p>
       </article>
     </section>
   );

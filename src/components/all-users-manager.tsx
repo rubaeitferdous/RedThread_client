@@ -43,7 +43,8 @@ export function AllUsersManager() {
   }
 
   useEffect(() => {
-    void load();
+    const timer = window.setTimeout(() => void load(), 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   async function updateUser(id: string, field: "status" | "role", value: "active" | "blocked" | "donor" | "volunteer" | "admin") {
