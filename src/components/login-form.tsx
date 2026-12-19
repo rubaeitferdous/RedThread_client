@@ -1,0 +1,43 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+import { syncUserProfile } from "@/lib/sync-user-profile";
+
+export function LoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const callbackURL = searchParams.get("callbackURL") || "/dashboard";
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setMessage("");
+    try {
+      const result = await authClient.signIn.email({ email: email.trim(), password });
+      if (result.error) throw new Error(result.error.message || "Email or password is incorrect.");
+      await syncUserProfile();
+      router.replace(callbackURL.startsWith("/") ? callbackURL : "/dashboard");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not sign in. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="auth-form" onSubmit={submit}>
+      <label>Email<input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
+      <label>Password<input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+      {message && <p className="auth-message" role="alert">{message}</p>}
+      <button className="button auth-submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}<span>↗</span></button>
+      <p className="auth-switch">New to the community? <Link href="/register">Create an account</Link></p>
+    </form>
+  );
+}
