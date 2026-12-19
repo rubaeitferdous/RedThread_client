@@ -23,7 +23,7 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Live URL: pending deployment.
+Open [http://localhost:3000](http://localhost:3000). Live URL: [https://redthread-client-rubaeitferdous.vercel.app](https://redthread-client-rubaeitferdous.vercel.app).
 
 ## Packages
 
