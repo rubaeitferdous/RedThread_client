@@ -10,6 +10,7 @@ Frontend for **Red Thread**, a blood donation community connecting donors with p
 - Separate API base URL and image upload key configured with environment variables.
 - Private funding page with Stripe Checkout and funding-history table.
 - Bangladesh district and upazila JSON data in `src/lib/data`, with upstream IDs retained for dependent location selectors.
+- A floating blood-donation chat assistant with a visible medical-information disclaimer.
 
 ## Roles planned for the app
 
@@ -27,7 +28,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). Live URL: [https://redthread-client-rubaeitferdous.vercel.app](https://redthread-client-rubaeitferdous.vercel.app).
 
-The Next.js server requires `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the same `JWT_SECRET` used by the API. These are server-side values; do not prefix them with `NEXT_PUBLIC_`. `NEXT_PUBLIC_IMAGEBB_API_KEY` is used for the browser image upload.
+The Next.js server requires `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the same `JWT_SECRET` used by the API. These are server-side values; do not prefix them with `NEXT_PUBLIC_`. `NEXT_PUBLIC_IMAGEBB_API_KEY` is used for the browser image upload. The chat widget calls the Express API at `NEXT_PUBLIC_API_URL`; the Gemini key belongs only in the API server environment.
 
 ## Funding
 
