@@ -1,43 +1,125 @@
-# Red Thread — Client
-
-Frontend for **Red Thread**, a blood donation community connecting donors with people who need blood.
-
-## Key features
-
-- Responsive Red Thread landing page based on the supplied v3 design reference.
-- Next.js App Router with TypeScript, Tailwind CSS, DaisyUI, and the DM Sans/Fraunces type pairing.
-- Better Auth email/password accounts, MongoDB-backed sessions, registration profile sync, and protected dashboard session checks.
-- Separate API base URL and image upload key configured with environment variables.
-- Private funding page with Stripe Checkout and funding-history table.
-- Bangladesh district and upazila JSON data in `src/lib/data`, with upstream IDs retained for dependent location selectors.
-- A floating blood-donation chat assistant with a visible medical-information disclaimer.
-
-## Roles planned for the app
-
-- **Donor:** manage a profile and own requests; respond to open donation requests.
-- **Volunteer:** view and filter all requests; update request status only.
-- **Admin:** manage users and all requests; view funding and request statistics.
-
-## Run locally
-
+# 🩸 Red Thread — Client
+ 
+Web app for **Red Thread**, a blood donation community connecting donors with people who need blood.
+ 
+- **Live site:** https://redthread-client-rubaeitferdous.vercel.app
+- **Server repository:** https://github.com/rubaeitferdous/RedThread_server
+ 
+## Features
+ 
+- Email and password accounts with Better Auth
+- Public pages for donor search and pending donation requests
+- Printable donor search results (save as PDF)
+- Dashboard for creating and managing donation requests
+- Profile editing with avatar upload (ImageBB)
+- User management for admins, request management for staff
+- Request-status charts and funding totals
+- Stripe Checkout funding and funding history
+- Blood donation chat assistant
+- Responsive layout
+ 
+## Roles
+ 
+| Role | Can do |
+| --- | --- |
+| Donor (default) | Manage profile and own requests, accept open requests |
+| Volunteer | View and filter all requests, change their status |
+| Admin | Manage users and all requests, view statistics |
+ 
+## Tech stack
+ 
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, DaisyUI, Better Auth, MongoDB, JSON Web Token.
+ 
+## Getting started
+ 
+### Prerequisites
+ 
+- Node.js 20.19 or later
+- A MongoDB database
+- The [Red Thread API](https://github.com/rubaeitferdous/RedThread_server) running
+- An [ImageBB](https://api.imgbb.com) API key for avatar uploads
+ 
+### Installation
+ 
 ```bash
+git clone https://github.com/rubaeitferdous/RedThread_client.git
+cd RedThread_client
 npm install
-Copy-Item .env.example .env.local
+cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
 npm run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000). Live URL: [https://redthread-client-rubaeitferdous.vercel.app](https://redthread-client-rubaeitferdous.vercel.app).
-
-The Next.js server requires `BETTER_AUTH_SECRET`, `MONGODB_URI`, and the same `JWT_SECRET` used by the API. These are server-side values; do not prefix them with `NEXT_PUBLIC_`. `NEXT_PUBLIC_IMAGEBB_API_KEY` is used for the browser image upload. The chat widget calls the Express API at `NEXT_PUBLIC_API_URL`; the Gemini key belongs only in the API server environment.
-
-## Funding
-
-The private `/funding` page lists recorded support and redirects to Stripe Checkout in USD. Stripe test card: `4242 4242 4242 4242`, with a future expiry, any three-digit CVC, and any postal code.
-
-## Search and dashboard insights
-
-The public `/search` page filters active donors by blood group, district, and upazila. Search results can be printed or saved as PDF from the browser. Admin and volunteer dashboards include SVG request-status charts and funding totals.
-
-## Packages
-
-Next.js, React, Better Auth, `@better-auth/mongo-adapter`, MongoDB driver, `jsonwebtoken`, Tailwind CSS, DaisyUI, TypeScript, and ESLint. Fonts: DM Sans and Fraunces via `next/font`.
+ 
+Open `http://localhost:3000`.
+ 
+### Environment variables
+ 
+| Variable | Description |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | API base URL, e.g. `http://localhost:4000` |
+| `NEXT_PUBLIC_SITE_URL` | This app's URL |
+| `NEXT_PUBLIC_IMAGEBB_API_KEY` | ImageBB upload key (visible in the browser) |
+| `BETTER_AUTH_URL` | This app's URL |
+| `BETTER_AUTH_SECRET` | Long random secret |
+| `MONGODB_URI` | MongoDB connection string |
+| `MONGODB_DB` | Database name, e.g. `redthread` |
+| `JWT_SECRET` | Must match the server's `JWT_SECRET` |
+ 
+Never add the `NEXT_PUBLIC_` prefix to secrets.
+ 
+### Scripts
+ 
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Run the production build |
+| `npm run lint` | Lint the code |
+ 
+## Routes
+ 
+| Route | Access | Page |
+| --- | --- | --- |
+| `/` | Public | Landing page |
+| `/search` | Public | Donor search |
+| `/donation-requests` | Public | Pending requests |
+| `/donation-requests/[id]` | Signed in | Request details and donate |
+| `/login`, `/register` | Public | Authentication |
+| `/funding` | Signed in | Funding and history |
+| `/dashboard` | Signed in | Overview |
+| `/dashboard/profile` | Signed in | Profile |
+| `/dashboard/my-donation-requests` | Donor, Admin | Own requests |
+| `/dashboard/create-donation-request` | Donor, Admin | New request |
+| `/dashboard/donation-requests/[id]` | Signed in | Request details |
+| `/dashboard/donation-requests/[id]/edit` | Signed in (API limits edits to owner or admin) | Edit request |
+| `/dashboard/all-blood-donation-request` | Volunteer, Admin | All requests |
+| `/dashboard/all-users` | Admin | User management |
+ 
+## How authentication works
+ 
+1. Better Auth creates a session stored in MongoDB.
+2. `/api/token` checks the session and signs a 15-minute JWT.
+3. The browser sends that token to the Express API.
+4. The API verifies it and checks the user's role and status.
+ 
+### Creating the first admin
+ 
+New accounts are donors. The app reads roles from the Better Auth `user` collection and the API reads them from the `users` collection, so set `role: "admin"` on the account **in both**. The same applies to volunteers: the admin panel currently updates only the API's `users` collection.
+ 
+## Project structure
+ 
+```text
+proxy.ts          # Redirects signed-out visitors from /dashboard
+src/
+├── app/          # Pages and API routes
+├── components/   # UI components
+└── lib/          # Auth, API helpers and location data
+```
+ 
+## Credits
+ 
+District and upazila data from [nuhil/bangladesh-geocode](https://github.com/nuhil/bangladesh-geocode) (MIT).
+ 
+## Author
+ 
+**S M Rubaeit Ferdus** — [@rubaeitferdous](https://github.com/rubaeitferdous)
+ 
