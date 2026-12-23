@@ -272,3 +272,5 @@ img,svg,table,pre,code{max-width:100%}
 /* Read-only auth inputs (e.g. Google email on complete-profile) */
 .auth-form input[readonly]{background:#f7f2ee;color:var(--muted);cursor:default}
 .auth-form input[readonly]:focus{border-color:var(--line);box-shadow:none}
+
+.site-brand-image{display:block;width:190px;height:auto}.brand-footer .site-brand-image{width:158px}.hero-banner-image{object-fit:contain;object-position:center}@media(max-width:600px){.site-brand-image{width:158px}.brand-footer .site-brand-image{width:140px}.hero-art{height:300px}}

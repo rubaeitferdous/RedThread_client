@@ -1,7 +1,9 @@
 import { headers } from "next/headers";
 import Link from "next/link";
+import Image from "next/image";
 import { auth } from "@/lib/auth";
 import { SignOutButton } from "@/components/sign-out-button";
+import { SiteBrand } from "@/components/site-brand";
 
 const requests = [
   { group: "O−", title: "Urgent support for surgery", place: "Rajshahi Medical College Hospital", when: "Today · 9:00 AM" },
@@ -14,7 +16,7 @@ export default async function Home() {
   return (
     <main>
       <header className="site-header wrap">
-        <Link className="brand" href="/" aria-label="Red Thread home"><span className="brand-mark">↗</span> Red <b>Thread</b></Link>
+        <SiteBrand priority />
         <nav aria-label="Main navigation"><Link href="/donation-requests">Blood requests</Link><a href="#how">How it works</a>{session ? <><Link href="/funding">Funding</Link><Link href="/dashboard">Dashboard</Link></> : <Link href="/login">Log in</Link>}</nav>
         {session ? <div className="home-account-actions"><Link className="button button-small button-quiet" href="/dashboard">Dashboard</Link><SignOutButton /></div> : <Link className="button button-small" href="/register">Become a donor <span>↗</span></Link>}
       </header>
@@ -27,12 +29,8 @@ export default async function Home() {
           <div className="actions"><a className="button" href="/register">Join as a donor <span>↗</span></a><a className="button button-quiet" href="/search">Search donors <span>→</span></a></div>
           <p className="fineprint">A community of donors across Bangladesh · Free to use</p>
         </div>
-        <div className="hero-art" aria-label="An illustration of a connected community">
-          <svg className="thread" viewBox="0 0 500 440" fill="none" aria-hidden="true"><path d="M-12 365C94 270 137 419 236 311S365 127 512 77" stroke="currentColor" strokeWidth="2" strokeDasharray="2 9" strokeLinecap="round"/><circle cx="236" cy="311" r="8" fill="currentColor"/><circle cx="365" cy="127" r="6" fill="currentColor"/></svg>
-          <div className="orb"><span>R<span className="spark">✦</span></span><small>every drop<br/>carries hope</small></div>
-          <div className="note note-top"><b>8 blood groups</b><span>One connected community</span></div>
-          <div className="note note-bottom"><b>Be someone’s</b><span>reason to hope today.</span></div>
-          <div className="art-dot dot-one" /><div className="art-dot dot-two" />
+        <div className="hero-art">
+          <Image className="hero-banner-image" src="/brand/hero-banner.svg" alt="A connected community of blood donors" fill priority sizes="(max-width: 800px) 100vw, 50vw" />
         </div>
       </section>
 
@@ -62,7 +60,7 @@ export default async function Home() {
 
       <section className="callout wrap"><div><p className="eyebrow">A small act, a lasting impact</p><h2>Someone’s next chapter could <em>start with you.</em></h2><p>Join a thoughtful community ready to help.</p></div><Link className="button button-light" href="/register">Join Red Thread <span>↗</span></Link></section>
 
-      <footer className="footer wrap"><Link className="brand" href="/"><span className="brand-mark">↗</span> Red <b>Thread</b></Link><span>Connecting donors with the people who need them.</span><nav><Link href="/donation-requests">Requests</Link><Link href="/search">Find donors</Link><a href="https://x.com" aria-label="Red Thread on X">X</a></nav><small>© {new Date().getFullYear()} Red Thread · Made with care in Bangladesh</small></footer>
+      <footer className="footer wrap"><SiteBrand className="brand brand-footer" /><span>Connecting donors with the people who need them.</span><nav><Link href="/donation-requests">Requests</Link><Link href="/search">Find donors</Link><a href="https://x.com" aria-label="Red Thread on X">X</a></nav><small>© {new Date().getFullYear()} Red Thread · Made with care in Bangladesh</small></footer>
     </main>
   );
 }

@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
+import { SiteBrand } from "@/components/site-brand";
 import { DonateRequestDetail } from "@/components/donate-request-detail";
 
 export default async function PrivateDonationRequestPage({ params }: { params: Promise<{ id: string }> }) {
@@ -12,7 +13,7 @@ export default async function PrivateDonationRequestPage({ params }: { params: P
   return (
     <main className="public-page">
       <header className="public-header wrap">
-        <Link className="brand" href="/"><span className="brand-mark">↗</span> Red <b>Thread</b></Link>
+        <SiteBrand />
         <nav><Link href="/donation-requests">Requests</Link><Link href="/dashboard">Dashboard</Link></nav>
       </header>
       <section className="public-detail-page wrap">

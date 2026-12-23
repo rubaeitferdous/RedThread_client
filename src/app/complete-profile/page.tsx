@@ -1,8 +1,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { CompleteProfileForm } from "@/components/complete-profile-form";
+import { SiteBrand } from "@/components/site-brand";
 
 function safeNext(value: string | string[] | undefined): string {
   const candidate = Array.isArray(value) ? value[0] : value;
@@ -24,7 +24,7 @@ export default async function CompleteProfilePage({
   return (
     <main className="auth-page">
       <div className="auth-panel auth-panel-wide">
-        <Link className="brand" href="/"><span className="brand-mark">↗</span> Red <b>Thread</b></Link>
+        <SiteBrand />
         <p className="eyebrow">One last step</p>
         <h1>Complete your donor profile</h1>
         <p className="muted">Your Google account is ready, {user.name || user.email}. Answer a few quick questions so people nearby can find the right donor.</p>
