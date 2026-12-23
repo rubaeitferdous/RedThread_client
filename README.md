@@ -29,6 +29,8 @@ Web app for **Red Thread**, a blood donation community connecting donors with pe
 ## Tech stack
  
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, DaisyUI, Better Auth, MongoDB, JSON Web Token.
+
+Key npm packages: `next`, `react`, `react-dom`, `better-auth`, `@better-auth/mongo-adapter`, `mongodb`, `jsonwebtoken`, `tailwindcss`, and `daisyui`.
  
 ## Getting started
  
