@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { SignOutButton } from "@/components/sign-out-button";
+import { SiteBrand } from "@/components/site-brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type DashboardUser = {
   name: string;
@@ -34,9 +36,7 @@ export function DashboardShell({ user, children }: { user: DashboardUser; childr
       </button>
       {menuOpen && <button className="dashboard-backdrop" type="button" aria-label="Close dashboard menu" onClick={() => setMenuOpen(false)} />}
       <aside className={`dashboard-sidebar${menuOpen ? " is-open" : ""}`}>
-        <Link className="brand dashboard-brand" href="/" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">↗</span> Red <b>Thread</b>
-        </Link>
+        <SiteBrand className="brand dashboard-brand" />
         <nav className="dashboard-nav" aria-label="Dashboard navigation">
           {links.map((link) => (
             <Link key={link.href} className={pathname === link.href ? "active" : ""} href={link.href} onClick={() => setMenuOpen(false)}>
@@ -52,7 +52,7 @@ export function DashboardShell({ user, children }: { user: DashboardUser; childr
       <section className="dashboard-content">
         <header className="dashboard-top">
           <span>{user.email}</span>
-          <SignOutButton />
+          <div className="dashboard-top-actions"><ThemeToggle /><SignOutButton /></div>
         </header>
         <div className="dashboard-page">{children}</div>
       </section>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { auth } from "@/lib/auth";
 import { SignOutButton } from "@/components/sign-out-button";
 import { SiteBrand } from "@/components/site-brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const requests = [
   { group: "O−", title: "Urgent support for surgery", place: "Rajshahi Medical College Hospital", when: "Today · 9:00 AM" },
@@ -18,7 +19,7 @@ export default async function Home() {
       <header className="site-header wrap">
         <SiteBrand priority />
         <nav aria-label="Main navigation"><Link href="/donation-requests">Blood requests</Link><a href="#how">How it works</a>{session ? <><Link href="/funding">Funding</Link><Link href="/dashboard">Dashboard</Link></> : <Link href="/login">Log in</Link>}</nav>
-        {session ? <div className="home-account-actions"><Link className="button button-small button-quiet" href="/dashboard">Dashboard</Link><SignOutButton /></div> : <Link className="button button-small" href="/register">Become a donor <span>↗</span></Link>}
+        {session ? <div className="home-account-actions"><Link className="button button-small button-quiet" href="/dashboard">Dashboard</Link><SignOutButton /><ThemeToggle /></div> : <div className="home-account-actions"><ThemeToggle /><Link className="button button-small" href="/register">Become a donor <span>↗</span></Link></div>}
       </header>
 
       <section className="landing-hero wrap">
