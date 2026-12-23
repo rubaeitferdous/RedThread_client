@@ -7,6 +7,7 @@ import { auth } from "@/lib/auth";
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login?callbackURL=%2Fdashboard");
+  if (!session.user.bloodGroup || !session.user.district || !session.user.upazila) redirect("/complete-profile?next=%2Fdashboard");
 
   const role = session.user.role as "donor" | "volunteer" | "admin";
   return (

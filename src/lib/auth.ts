@@ -26,12 +26,22 @@ export const auth = betterAuth({
     minPasswordLength: 8,
     maxPasswordLength: 128,
   },
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID ?? "",
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
+      mapProfileToUser: (profile) => ({
+        avatar: typeof profile.picture === "string" ? profile.picture : "",
+      }),
+    },
+  },
   user: {
     additionalFields: {
       avatar: { type: "string", required: false, defaultValue: "" },
-      bloodGroup: { type: "string", required: true },
-      district: { type: "string", required: true },
-      upazila: { type: "string", required: true },
+      // Optional so Google sign-ups can be created; collected on /complete-profile.
+      bloodGroup: { type: "string", required: false, defaultValue: "" },
+      district: { type: "string", required: false, defaultValue: "" },
+      upazila: { type: "string", required: false, defaultValue: "" },
       role: {
         type: ["donor", "volunteer", "admin"],
         required: false,

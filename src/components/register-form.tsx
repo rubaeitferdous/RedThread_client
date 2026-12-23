@@ -7,6 +7,7 @@ import districts from "@/lib/data/districts.json";
 import upazilas from "@/lib/data/upazilas.json";
 import { authClient } from "@/lib/auth-client";
 import { syncUserProfile } from "@/lib/sync-user-profile";
+import { GoogleAuthButton } from "@/components/google-auth-button";
 
 const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] as const;
 
@@ -72,6 +73,7 @@ export function RegisterForm() {
 
   return (
     <form className="auth-form" onSubmit={submit}>
+      <GoogleAuthButton label="Sign up with Google" />
       <label>Name<input required autoComplete="name" maxLength={100} value={name} onChange={(event) => setName(event.target.value)} /></label>
       <label>Email<input required type="email" autoComplete="email" maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} /></label>
       <label>Profile photo

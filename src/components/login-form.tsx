@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { syncUserProfile } from "@/lib/sync-user-profile";
+import { GoogleAuthButton } from "@/components/google-auth-button";
 
 export function LoginForm() {
   const router = useRouter();
@@ -33,6 +34,7 @@ export function LoginForm() {
 
   return (
     <form className="auth-form" onSubmit={submit}>
+      <GoogleAuthButton label="Sign in with Google" next={callbackURL.startsWith("/") ? callbackURL : "/dashboard"} />
       <label>Email<input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
       <label>Password<input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
       {message && <p className="auth-message" role="alert">{message}</p>}

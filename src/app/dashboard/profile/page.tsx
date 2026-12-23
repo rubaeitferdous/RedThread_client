@@ -14,8 +14,8 @@ export default async function ProfilePage() {
         name: session.user.name,
         avatar: session.user.avatar || session.user.image || "",
         bloodGroup: session.user.bloodGroup as "A+" | "A-" | "B+" | "B-" | "AB+" | "AB-" | "O+" | "O-",
-        district: session.user.district,
-        upazila: session.user.upazila,
+        district: session.user.district ?? "",
+        upazila: session.user.upazila ?? "",
         role: session.user.role as "donor" | "volunteer" | "admin",
         status: session.user.status as "active" | "blocked",
       }}
