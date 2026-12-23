@@ -184,6 +184,7 @@
 .bar-row>div{height:10px;border-radius:20px;background:#f1e7df;overflow:hidden}
 .bar-row i{display:block;height:100%;border-radius:20px}
 .bar-row b{color:var(--ink);text-align:right}
+.activity-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.activity-heading h2{margin-bottom:14px}.activity-period-switch{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}.activity-period-switch button{padding:6px 8px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:inherit;font-size:10px;text-transform:capitalize;cursor:pointer}.activity-period-switch button.active{background:var(--white);color:var(--ox);box-shadow:0 1px 4px #25141b1a}.activity-bar-chart{gap:7px}.activity-bar-row{grid-template-columns:84px 1fr 24px;font-size:10px}.activity-bar-row>div{height:8px}
 .donut-chart-wrap{position:relative;width:150px;height:150px;margin:0 auto}
 .donut-chart-wrap svg{width:150px;height:150px}
 .donut-chart-wrap>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
