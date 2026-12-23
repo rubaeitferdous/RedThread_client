@@ -39,7 +39,9 @@ export const auth = betterAuth({
     accountLinking: {
       enabled: true,
       // Google verifies the email it returns. Let Google OAuth link a matching
-      // email/password account instead of failing with account_not_linked.
+      // email/password account even if password registration did not verify it.
+      // The trusted Google identity supplies the verified-email proof.
+      requireLocalEmailVerified: false,
       trustedProviders: ["google"],
     },
   },
