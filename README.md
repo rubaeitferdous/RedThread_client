@@ -103,7 +103,7 @@ Never add the `NEXT_PUBLIC_` prefix to secrets.
  
 ### Creating the first admin
  
-New accounts are donors. The app reads roles from the Better Auth `user` collection and the API reads them from the `users` collection, so set `role: "admin"` on the account **in both**. The same applies to volunteers: the admin panel currently updates only the API's `users` collection.
+New accounts are donors. To create the first admin, set `role: "admin"` on the account in both the Better Auth `user` collection and the API `users` collection. After that, role and blocked-status changes made in the admin panel are synchronized to both collections.
  
 ## Project structure
  
