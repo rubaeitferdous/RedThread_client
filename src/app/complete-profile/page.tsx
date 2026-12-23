@@ -7,7 +7,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 function safeNext(value: string | string[] | undefined): string {
   const candidate = Array.isArray(value) ? value[0] : value;
-  return candidate && candidate.startsWith("/") && !candidate.startsWith("//") ? candidate : "/dashboard";
+  return candidate && candidate.startsWith("/") && !candidate.startsWith("//") ? candidate : "/";
 }
 
 export default async function CompleteProfilePage({

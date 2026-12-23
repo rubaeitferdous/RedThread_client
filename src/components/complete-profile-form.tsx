@@ -16,7 +16,7 @@ type CompleteProfileFormProps = {
   next?: string;
 };
 
-export function CompleteProfileForm({ email, defaultName, defaultAvatar, next = "/dashboard" }: CompleteProfileFormProps) {
+export function CompleteProfileForm({ email, defaultName, defaultAvatar, next = "/" }: CompleteProfileFormProps) {
   const router = useRouter();
   const [name, setName] = useState(defaultName);
   const [avatar, setAvatar] = useState(defaultAvatar);

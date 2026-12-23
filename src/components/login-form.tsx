@@ -10,7 +10,10 @@ import { GoogleAuthButton } from "@/components/google-auth-button";
 export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackURL = searchParams.get("callbackURL") || "/dashboard";
+  const requestedCallback = searchParams.get("callbackURL");
+  const callbackURL = requestedCallback && requestedCallback.startsWith("/") && !requestedCallback.startsWith("//")
+    ? requestedCallback
+    : "/";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -24,7 +27,7 @@ export function LoginForm() {
       const result = await authClient.signIn.email({ email: email.trim(), password });
       if (result.error) throw new Error(result.error.message || "Email or password is incorrect.");
       await syncUserProfile();
-      router.replace(callbackURL.startsWith("/") ? callbackURL : "/dashboard");
+      router.replace(callbackURL);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not sign in. Please try again.");
     } finally {
@@ -34,7 +37,7 @@ export function LoginForm() {
 
   return (
     <form className="auth-form" onSubmit={submit}>
-      <GoogleAuthButton label="Sign in with Google" next={callbackURL.startsWith("/") ? callbackURL : "/dashboard"} />
+      <GoogleAuthButton label="Sign in with Google" next={callbackURL} />
       <label>Email<input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label>
       <label>Password<input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label>
       {message && <p className="auth-message" role="alert">{message}</p>}

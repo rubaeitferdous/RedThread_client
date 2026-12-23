@@ -63,7 +63,7 @@ export function RegisterForm() {
       });
       if (result.error) throw new Error(result.error.message || "Could not create your account.");
       await syncUserProfile();
-      router.replace("/dashboard");
+      router.replace("/");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Registration failed. Please try again.");
     } finally {

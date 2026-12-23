@@ -21,7 +21,7 @@ function GoogleIcon() {
   );
 }
 
-export function GoogleAuthButton({ label = "Continue with Google", callbackURL = "/complete-profile", next }: GoogleAuthButtonProps) {
+export function GoogleAuthButton({ label = "Continue with Google", callbackURL = "/complete-profile", next = "/" }: GoogleAuthButtonProps) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
