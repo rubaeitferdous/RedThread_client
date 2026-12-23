@@ -26,7 +26,12 @@ export function LoginForm() {
     try {
       const result = await authClient.signIn.email({ email: email.trim(), password });
       if (result.error) throw new Error(result.error.message || "Email or password is incorrect.");
-      await syncUserProfile();
+      // Authentication should not fail just because the separate API is slow
+      // or temporarily unavailable. Registration/profile completion already
+      // syncs the full profile; refresh it in the background on sign-in.
+      void syncUserProfile().catch((error: unknown) => {
+        console.error("Post-login profile sync failed", error);
+      });
       router.replace(callbackURL);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not sign in. Please try again.");
