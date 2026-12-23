@@ -35,6 +35,14 @@ export const auth = betterAuth({
       }),
     },
   },
+  account: {
+    accountLinking: {
+      enabled: true,
+      // Google verifies the email it returns. Let Google OAuth link a matching
+      // email/password account instead of failing with account_not_linked.
+      trustedProviders: ["google"],
+    },
+  },
   user: {
     additionalFields: {
       avatar: { type: "string", required: false, defaultValue: "" },
